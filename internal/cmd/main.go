@@ -15,7 +15,7 @@ func main() {
 	sigCtx, stop := signal.NotifyContext(ctx, os.Interrupt)
 	defer stop()
 
-	app := application.New()
+	app := application.New(application.NewConfig())
 
 	err := app.Start(sigCtx)
 

@@ -1,0 +1,29 @@
+package application
+
+import (
+	"os"
+	"strconv"
+)
+
+type Config struct {
+	RedisAddress string
+	ServerPort   uint16
+}
+
+func NewConfig() Config {
+	cfg := Config{
+		RedisAddress: "localhost:6379",
+		ServerPort:   8080,
+	}
+
+	if redisAddr, exists := os.LookupEnv("REDIS_ADDRESS"); exists {
+		cfg.RedisAddress = redisAddr
+	}
+	if serverPort, exists := os.LookupEnv("SERVER_PORT"); exists {
+		if sp, err := strconv.ParseUint(serverPort, 10, 16); err == nil {
+			cfg.ServerPort = uint16(sp)
+		}
+	}
+
+	return cfg
+}
