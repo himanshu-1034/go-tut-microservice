@@ -1,32 +1,20 @@
 package main
 
 import (
-	"log"
-	"net/http"
+	"context"
+	"fmt"
 
-	"github.com/go-chi/chi/v5"
-	"github.com/go-chi/chi/v5/middleware"
+	"github.com/himanshu-1034/go-tut-microservice/internal/application"
 )
 
 func main() {
-	router := chi.NewRouter()
+	ctx := context.Background()
 
-	router.Use(middleware.DefaultLogger)
+	app := application.New()
 
-	router.Get("/", defaultHandler)
-
-	server := &http.Server{
-		Addr:    ":8080",
-		Handler: router,
-	}
-
-	err := server.ListenAndServe()
+	err := app.Start(ctx)
 
 	if err != nil {
-		log.Fatal("ListenAndServe: ", err)
+		fmt.Println("App init error: ", err.Error())
 	}
-}
-
-func defaultHandler(w http.ResponseWriter, r *http.Request) {
-	w.Write([]byte("Hello world!"))
 }
